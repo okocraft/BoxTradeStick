@@ -2,11 +2,17 @@
 
 paper = "26.3.build.273-stable"
 
+junit = "6.1.3"
+
+gradle-plugins = "2.0.0-beta.2"
+
 [libraries]
 
-# Not used in the project but declared here for Renovate
 paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper" }
+
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
 
 [plugins]
 
-paperweight-userdev = { id = "io.papermc.paperweight.userdev", version = "2.0.0-beta.24" }
+paperNms = { id = "dev.siroshun.gradle.plugins.paper-nms", version.ref = "gradle-plugins" }
