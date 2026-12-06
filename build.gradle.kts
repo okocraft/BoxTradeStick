@@ -1,57 +1,30 @@
 plugins {
-    java
-    alias(libs.plugins.paperweight.userdev)
+    alias(libs.plugins.paperNms)
 }
 
 group = "net.okocraft.boxtradestick"
-version = "1.7"
-
-val mcVersion = libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")
-val fullVersion = "${version}-mc${mcVersion}"
+// The version of the jar and of paper-plugin.yml carries the Minecraft version it is built for.
+version = "1.7-mc${libs.versions.paper.get().replaceAfter(".build", "").removeSuffix(".build")}"
 
 repositories {
     mavenCentral()
-    maven(url = "https://repo.papermc.io/repository/maven-public/")
-    maven(url = "https://okocraft.github.io/Box/maven/")
+    maven("https://okocraft.github.io/Box/maven/")
+}
+
+paperPlugin {
+    paper(libs.paper.api)
+    paperDescriptor()
+    jarName = "BoxTradeStick-${project.version}"
+}
+
+tests {
+    junit(libs.junit.bom)
 }
 
 dependencies {
-    paperweight.paperDevBundle(libs.versions.paper.get())
-
     compileOnly("net.okocraft.box:box-api:6.0.0-rc.8")
     compileOnly("net.okocraft.box:box-gui-feature:6.0.0-rc.8")
     compileOnly("net.okocraft.box:box-stick-feature:6.0.0-rc.8")
 
-    testImplementation("org.junit.jupiter:junit-jupiter-api:6.1.3")
-    testRuntimeOnly("io.papermc.paper:paper-api:${libs.versions.paper.get()}")
-    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
-}
-
-paperweight.reobfArtifactConfiguration = io.papermc.paperweight.userdev.ReobfArtifactConfiguration.MOJANG_PRODUCTION
-
-tasks {
-    compileJava {
-        options.encoding = Charsets.UTF_8.name()
-        options.release.set(25)
-    }
-
-    processResources {
-        filesMatching(listOf("paper-plugin.yml")) {
-            expand("projectVersion" to version, "apiVersion" to mcVersion)
-        }
-    }
-
-    test {
-        useJUnitPlatform()
-    }
-
-    jar {
-        archiveFileName = "BoxTradeStick-$fullVersion.jar"
-    }
+    testImplementation(libs.junit.jupiter)
 }

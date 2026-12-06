@@ -1,8 +1,5 @@
 package net.okocraft.boxtradestick;
 
-import java.io.IOException;
-import java.util.Locale;
-import java.util.Map;
 import dev.siroshun.mcmsgdef.directory.DirectorySource;
 import dev.siroshun.mcmsgdef.directory.MessageProcessors;
 import dev.siroshun.mcmsgdef.file.PropertiesFile;
@@ -14,6 +11,10 @@ import net.okocraft.box.feature.stick.StickFeature;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+
+import java.io.IOException;
+import java.util.Locale;
+import java.util.Map;
 
 public final class BoxTradeStickPlugin extends JavaPlugin {
 

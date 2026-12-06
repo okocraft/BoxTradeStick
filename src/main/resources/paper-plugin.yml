@@ -1,7 +1,7 @@
 name: BoxTradeStick
 version: '${projectVersion}'
 main: net.okocraft.boxtradestick.BoxTradeStickPlugin
-api-version: "${apiVersion}"
+api-version: "${minecraftVersion}"
 folia-supported: true
 
 dependencies:
