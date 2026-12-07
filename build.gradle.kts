@@ -22,9 +22,9 @@ tests {
 }
 
 dependencies {
-    compileOnly("net.okocraft.box:box-api:6.0.0-rc.8")
-    compileOnly("net.okocraft.box:box-gui-feature:6.0.0-rc.8")
-    compileOnly("net.okocraft.box:box-stick-feature:6.0.0-rc.8")
+    compileOnly("net.okocraft.box:box-api:6.0.0-rc.9")
+    compileOnly("net.okocraft.box:box-gui-feature:6.0.0-rc.9")
+    compileOnly("net.okocraft.box:box-stick-feature:6.0.0-rc.9")
 
     testImplementation(libs.junit.jupiter)
 }
